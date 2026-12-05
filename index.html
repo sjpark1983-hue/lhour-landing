@@ -166,7 +166,41 @@ em{color:#C0392B;font-style:normal}
 .agree input{width:22px;height:22px;accent-color:var(--gold)}
 .msg{min-height:1.4em;font-weight:500}.msg.ok{color:#2E7D32}.msg.err{color:#C0392B}
 .submit{width:100%;border:0;cursor:pointer;font-family:inherit}.submit[disabled]{opacity:.6;cursor:wait}
-@media(max-width:600px){.rooms,.tcols,.row2{grid-template-columns:minmax(0,1fr)}}
+/* 평형 안내 */
+.ustat{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;color:var(--mute);font-size:15px;padding:0;list-style:none}
+.ustat b{color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chips button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:700}
+.chips button:focus-visible,.ucard button:focus-visible,#planDlg button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ucards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:22px}
+.ucard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 20px 18px;display:flex;flex-direction:column}
+.ucard .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ucard .t b{font-size:22px;letter-spacing:-.01em}
+.ucard .t span{font-size:13px;color:var(--mute);text-align:right}
+.ucard .py{font-size:30px;font-weight:700;color:var(--gold);line-height:1.2;margin-top:8px}
+.ucard .py small{font-size:15px;font-weight:500;margin-left:2px}
+.ucard dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
+.ucard dt{color:var(--mute)}.ucard dd{margin:0}
+.ucard p{font-size:14px;color:var(--mute);margin-top:10px;flex:1}
+.ucard button{margin-top:14px;font:inherit;font-size:15px;font-weight:500;min-height:44px;border-radius:8px;border:1px solid var(--gold);background:none;color:var(--gold);cursor:pointer}
+.ucard button:hover{background:var(--gold);color:#fff}
+.ucard[hidden]{display:none}
+.unote{margin-top:22px;font-size:14px;color:var(--mute)}
+#planDlg{border:0;border-radius:10px;padding:0;width:min(960px,94vw);max-height:92svh;background:var(--card);color:var(--ink)}
+#planDlg::backdrop{background:rgba(8,20,19,.7)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:20px}.dh p{font-size:14px;color:var(--mute)}
+.dh button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.dtabs{display:flex;gap:8px;padding:12px 20px 0;flex-wrap:wrap}
+.dtabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
+.dtabs button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);font-weight:700}
+.dimg{padding:14px 20px;background:#fff;margin:12px 0 0}
+.dimg img{height:auto;max-height:62svh;object-fit:contain}
+.df{display:flex;flex-wrap:wrap;gap:10px;padding:14px 20px 20px}
+.df .btn{min-height:48px;font-size:16px;padding:0 20px;white-space:nowrap}
+.df .btn.ghost{border:1px solid var(--line);color:var(--ink)}
+@media(max-width:600px){.rooms,.tcols,.row2{grid-template-columns:minmax(0,1fr)}.df{flex-direction:column}.df .btn{width:100%}}
 @media(max-width:900px){.top nav{display:none}.facts ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.facts li:nth-child(3){border-left:0;padding-left:0}.grid3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.scene{grid-template-columns:minmax(0,1fr)}.scene:nth-of-type(even) .ph{order:0}.steps{grid-template-columns:minmax(0,1fr)}.dock{display:flex}.top .call{display:none}.hero .cta .btn{width:100%}.hero .wrap{padding-bottom:104px}footer{padding-bottom:120px}}
 @media(prefers-reduced-motion:no-preference){.hero img{animation:drift 24s ease-out both}@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}}
@@ -177,7 +211,7 @@ em{color:#C0392B;font-style:normal}
 <header class="top" id="top">
   <a class="brand" href="#">LHOUR<small>라우어 시니어타운 상담</small></a>
   <nav aria-label="바로가기">
-    <a href="#life">생활</a><a href="#family">가족</a><a href="#trial">체험입주</a><a href="#visit">방문 상담</a><a href="#faq">자주 묻는 질문</a><a href="#apply">신청하기</a>
+    <a href="#life">생활</a><a href="#units">평형</a><a href="#family">가족</a><a href="#trial">체험입주</a><a href="#visit">방문 상담</a><a href="#faq">자주 묻는 질문</a><a href="#apply">신청하기</a>
   </nav>
   <a class="call" href="tel:16883430"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>1688-3430</a>
 </header>
@@ -288,6 +322,35 @@ em{color:#C0392B;font-style:normal}
   <div class="rail" id="rail" tabindex="0" aria-label="사진 목록"></div>
   <div style="height:36px"></div>
 </section>
+
+<section class="band" id="units">
+  <div class="wrap">
+    <h2>평형 안내</h2>
+    <p class="lead">혼자 지내기 좋은 스튜디오부터 부부가 함께하는 2룸, 탁 트인 펜트하우스까지. 평형별 크기와 평면도를 확인해 보세요.</p>
+    <ul class="ustat">
+      <li><b>7개 동 · 944세대</b></li>
+      <li>지하 4층 ~ 지상 18층</li>
+      <li>천장고 2.5m (펜트하우스 3.3m)</li>
+      <li>대지 약 18,462평 · 연면적 약 60,638평</li>
+    </ul>
+    <div class="chips" role="group" aria-label="평형 고르기">
+      <button type="button" data-band="all" aria-pressed="true">전체</button>
+      <button type="button" data-band="s" aria-pressed="false">15~21평형</button>
+      <button type="button" data-band="m" aria-pressed="false">24~28평형</button>
+      <button type="button" data-band="l" aria-pressed="false">31~37평형</button>
+      <button type="button" data-band="x" aria-pressed="false">44평형 이상·펜트하우스</button>
+    </div>
+    <div class="ucards" id="ucards"></div>
+    <p class="unote">평형은 공급면적 기준입니다(1평 = 3.3058㎡). 상담용 브리핑 자료 기준이며, 정확한 면적은 계약서로 확인해 주세요. 보증금·관리비·잔여 세대는 <a href="tel:16883430" style="color:var(--gold)">1688-3430</a>으로 안내해 드립니다.</p>
+  </div>
+</section>
+
+<dialog id="planDlg" aria-labelledby="dlgT">
+  <div class="dh"><div><h3 id="dlgT"></h3><p id="dlgS"></p></div><button type="button" id="dlgX" aria-label="닫기">×</button></div>
+  <div class="dtabs" id="dlgTabs"></div>
+  <div class="dimg"><img id="dlgImg" alt=""></div>
+  <div class="df"><a class="btn gold" id="dlgAsk" href="#apply">이 평형 상담 신청</a><a class="btn ghost" href="tel:16883430">전화 1688-3430</a></div>
+</dialog>
 
 <section class="band" id="family">
   <div class="wrap">
@@ -429,7 +492,58 @@ document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 
+// 평형: [이름, 위치, 공급평, 공급㎡, 전용㎡, 전용평, 천장고, 구분, 설명, 평면도]
+const units=[
+["A0","A·D동",20.3,67.13,"47.47㎡",14.4,"2.5m","s","1~2인 세대에 맞춘 분리형 1룸. 슬라이딩 도어로 넓게 씁니다.",["a0"]],
+["D1","E동 2~7층",15.8,52.35,"31.57㎡",9.5,"2.5m","s","침실·주방·욕실을 갖춘 원룸형 스튜디오",["d1"]],
+["D2","E동 2~7층",15.8,52.35,"32.33㎡",9.8,"2.5m","s","침실·주방·욕실을 갖춘 원룸형 스튜디오",["d2"]],
+["E","E동 2·3·5·6층",16.0,52.84,"31.86㎡",9.6,"2.5m","s","침실·주방·욕실을 갖춘 원룸형 스튜디오",["e"]],
+["F","E동 5~7층",21.4,70.77,"42.68㎡",12.9,"2.5m","s","침실이 따로 있는 1룸과 거실",["f"]],
+["G1~G4","E동 8~16층",24.6,81.45,"49.11~49.14㎡",14.9,"2.5m","m","침실 1개와 거실·주방. 방향과 배치가 다른 4가지 평면",["g1","g2","g3","g4"]],
+["A1","A·D동",25.6,84.54,"59.77㎡",18.1,"2.5m","m","콤팩트한 공간에 파노라마 창호",["a1"]],
+["A2","A·B·C·D동",27.6,91.21,"64.49㎡",19.5,"2.5m","m","마스터룸과 12자 수납장, 오션뷰 파노라마 창호",["a2"]],
+["S1","E동 4·6·7층",31.7,104.70,"63.13㎡",19.1,"2.5m","l","침실 2개. 부부가 함께 지내기 좋은 평면",["s1"]],
+["S2","E동 4·6·7층",32.0,105.68,"63.73㎡",19.3,"2.5m","l","침실 2개와 드레스룸",["s2"]],
+["B3","A·B·C·D동",32.9,108.70,"76.86㎡",23.2,"2.5m","l","대면형 주방과 다이닝룸, 순환형 마스터룸",["b3"]],
+["H","E동 2~3층",33.5,110.89,"66.86㎡",20.2,"2.5m","l","넓은 거실·주방과 트윈 침실",["h"]],
+["B2","A·B·C·D동",35.0,115.82,"81.89㎡",24.8,"2.5m","l","LDK 일체형, 입체 수납, 파노라마 오션뷰",["b2"]],
+["B1","A·D동",36.4,120.39,"85.12㎡",25.7,"2.5m","l","곡선형 현관과 오크 톤 마감",["b1"]],
+["C1","B·C동",44.7,147.65,"104.39㎡",31.6,"2.5m","x","갤러리 하우스처럼 넓고 밝은 큰 평형",["c1"]],
+["P0","E동 8·16층",50.0,165.22,"약 98~103㎡",30.5,"","x","E동 펜트하우스형. 평면은 상담 때 안내해 드립니다.",[]],
+["P3B","A~D동 17~18층",53.7,177.49,"125.50㎡",38.0,"3.3m","x","팔각형 거실 창과 자연 소재 마감의 펜트하우스",["p3b"]],
+["P3A","A~D동 17~18층",56.4,186.33,"131.75㎡",39.9,"3.3m","x","팔각형 거실 창, 현관 팬트리를 갖춘 펜트하우스",["p3a"]],
+["P2","A~D동 17~18층",70.6,233.32,"164.97㎡",49.9,"3.3m","x","마스터 욕실에서도 조망을 즐기는 펜트하우스",["p2"]],
+["P4","A~D동 17~18층",77.1,255.03,"180.32㎡",54.5,"3.3m","x","마스터 베드룸부터 욕실까지 파노라마 뷰",["p4"]],
+["P1","A~D동 17~18층",77.7,256.93,"181.66㎡",55.0,"3.3m","x","거실·주방·다이닝이 탁 트인 펜트하우스",["p1"]]
+];
+const uc=document.getElementById('ucards');
+const escU=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+uc.innerHTML=units.map((u,i)=>`<article class="ucard" data-band="${u[7]}"><div class="t"><b>${escU(u[0])} 타입</b><span>${escU(u[1])}</span></div><div class="py">${u[2]}<small>평형</small></div><dl><dt>공급</dt><dd>${u[3].toFixed(2)}㎡</dd><dt>전용</dt><dd>${escU(u[4])} (${u[0]==='P0'?'약 29.8~31.3':u[5]}평)</dd>${u[6]?`<dt>천장고</dt><dd>${u[6]}</dd>`:''}</dl><p>${escU(u[8])}</p><button type="button" data-i="${i}">${u[9].length?'평면도 보기':'상담 신청하기'}</button></article>`).join('');
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  uc.querySelectorAll('.ucard').forEach(c=>c.hidden=!(b.dataset.band==='all'||c.dataset.band===b.dataset.band));
+}));
+const dlg=document.getElementById('planDlg'),dImg=document.getElementById('dlgImg'),dTabs=document.getElementById('dlgTabs');
+const askUnit=name=>{const m=document.querySelector('#applyForm textarea[name=memo]');if(m&&!m.value)m.value=name+' 타입 평형 상담을 받고 싶어요.';};
+const showPlan=(u,k)=>{dImg.src='img/plan/'+k+'.jpg';dImg.alt=k.toUpperCase()+' 타입 평면도';dTabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));};
+uc.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-i]');if(!b)return;
+  const u=units[+b.dataset.i];
+  if(!u[9].length){askUnit(u[0]);location.hash='#apply';return;}
+  document.getElementById('dlgT').textContent=u[0]+' 타입 · '+u[2]+'평형';
+  document.getElementById('dlgS').textContent=u[1]+' · 전용 '+u[4];
+  dTabs.innerHTML=u[9].length>1?u[9].map(k=>`<button type="button" data-k="${k}">${k.toUpperCase()}</button>`).join(''):'';
+  dTabs.hidden=u[9].length<2;
+  showPlan(u,u[9][0]);
+  document.getElementById('dlgAsk').onclick=()=>{askUnit(u[0]);dlg.close();};
+  dlg.showModal();
+});
+dTabs.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)showPlan(null,b.dataset.k);});
+document.getElementById('dlgX').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+
 const faqs=[
+["어떤 평형이 있나요?","공급면적 기준 약 15평형 원룸형 스튜디오부터 24~28평형, 침실 2개인 31~37평형, 44평형 이상 대형과 펜트하우스까지 있습니다. 위 '평형 안내'에서 평면도를 보실 수 있고, 보증금·관리비·잔여 세대는 1688-3430으로 안내해 드립니다."],
 ["사우나는 하루에 몇 번 이용할 수 있나요?","횟수 제한이 없습니다. 운영 시간은 오전 7시부터 오후 10시까지(입장 마감 9시 30분)이고, 월요일은 휴무입니다. 입주민 카드로 출입합니다."],
 ["자녀나 손주도 시설을 쓸 수 있나요?","2026년 내 계약하시면 등록가족 2인(직계존비속)까지 커뮤니티를 이용할 수 있습니다. 그 밖의 방문객은 입주민과 함께 이용하시면 되고, 이용 가능한 시설은 상담 때 자세히 안내해 드립니다."],
 ["식사는 어떻게 하나요?","삼성웰스토리가 조식·중식·석식을 직접 운영합니다. 식사 운영 방식과 식비는 상담 때 안내해 드립니다."],
